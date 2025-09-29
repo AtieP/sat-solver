@@ -2,7 +2,7 @@
 #include <fstream>
 #include "cnf.hh"
 #include "solvers/solver.hh"
-#include "solvers/o2.hh"
+#include "solvers/o2n.hh"
 #include "solvers/sat2.hh"
 
 
@@ -31,8 +31,8 @@ main(int argc, char **argv)
             std::cout << "Using SAT-2 solver" << std::endl;
             solver = new SAT::SAT2Solver(formula);
         } else {
-            std::cout << "Using default O(2) solver" << std::endl;
-            solver = new SAT::O2Solver(formula);
+            std::cout << "Using default O(2^n) solver" << std::endl;
+            solver = new SAT::O2nSolver(formula);
         }
 
         if (solver->solve()) {

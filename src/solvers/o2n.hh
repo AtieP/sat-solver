@@ -6,7 +6,7 @@
 
 namespace SAT {
 
-    class O2Solver : public Solver {
+    class O2nSolver : public Solver {
         public:
 
         // inherit constructor

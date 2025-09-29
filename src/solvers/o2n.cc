@@ -1,7 +1,7 @@
 // The most basic SAT solver
 // Iterates over all posibilities. Does no optimizations.
 
-#include "o2.hh"
+#include "o2n.hh"
 #include <vector>
 
 
@@ -9,7 +9,7 @@ using namespace SAT;
 
 
 bool
-O2Solver::solve()
+O2nSolver::solve()
 {
     TruthAssignment assignment;
     assignment.resize(formula.nLiterals + 1);
