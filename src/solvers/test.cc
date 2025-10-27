@@ -1,30 +1,42 @@
 #include "solver.hh"
 
 
+#include <algorithm>
+#include <iostream>
+#include <cassert>
+
+
 using namespace SAT;
 
 
-bool
+TestResult
 SAT::TestTruthAssignment(const Formula& formula, const TruthAssignment& truthAssignment)
 {
     const auto &clauses = formula.clauses;
 
     for (const auto &clause : clauses) {
-        bool clauseSatisfied = false;
-        for (const auto& literal : clause.literals) {
-            // If the literal is:
-            // P -> literal must be TRUE in the map
-            // ~P -> literal must be FALSE in the map
-            if (IsLiteralTrue(truthAssignment, literal))
-                clauseSatisfied = true;
+        const Literals& literals = clause.literals;
 
-            if (clauseSatisfied)
-                break;
+        assert(literals.size() != 0);
+
+        // If we have a clause with only undefined literals, we cannot decide yet whether the formula
+        // evaluates to true or false
+        bool allAreUndefined = std::all_of(literals.cbegin(), literals.cend(), [&] (const Literal& literal) {
+            return IsLiteralUndefined(truthAssignment, literal);
+        });
+
+        if (allAreUndefined) {
+            return TestResult::UNDEFINED;
         }
 
-        if (!clauseSatisfied)
-            return false;
+        bool clauseSatisfied = std::any_of(literals.cbegin(), literals.cend(), [&] (const Literal& literal) {
+            return IsLiteralTrue(truthAssignment, literal);
+        });
+
+        if (!clauseSatisfied) {
+            return TestResult::FALSE;
+        }
     }
 
-    return true;
+    return TestResult::TRUE;
 }

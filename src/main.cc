@@ -2,6 +2,7 @@
 #include <fstream>
 #include "cnf.hh"
 #include "solvers/solver.hh"
+#include "solvers/dpll.hh"
 #include "solvers/o2n.hh"
 #include "solvers/sat2.hh"
 
@@ -27,18 +28,19 @@ main(int argc, char **argv)
         SAT::Formula formula = CNFParse(file);
         Solver *solver;
 
-        if (formula.nMaxLiteralsInClauses == 2) {
-            std::cout << "Using SAT-2 solver" << std::endl;
-            solver = new SAT::SAT2Solver(formula);
-        } else {
-            std::cout << "Using default O(2^n) solver" << std::endl;
-            solver = new SAT::O2nSolver(formula);
+        // if (formula.nMaxLiteralsInClauses == 2) {
+        //     std::cout << "Using SAT-2 solver" << std::endl;
+        //     solver = new SAT::SAT2Solver(formula);
+        // } else 
+        {
+            std::cerr << "Using default DPLL solver" << std::endl;
+            solver = new SAT::DPLLSolver(formula);
         }
 
         if (solver->solve()) {
-            std::cout << "SUCCESS - Satisfiable" << std::endl;
+            std::cerr << "SUCCESS - Satisfiable" << std::endl;
         } else {
-            std::cout << "FAIL - Not satisfiable" << std::endl;
+            std::cerr << "FAIL - Not satisfiable" << std::endl;
         }
 
         delete solver;

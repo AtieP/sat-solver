@@ -16,7 +16,7 @@ O2nSolver::solve()
     std::fill(assignment.begin(), assignment.end(), FALSE);
 
     while (true) {
-        if (TestTruthAssignment(formula, assignment))
+        if (TestTruthAssignment(formula, assignment) == TestResult::TRUE)
             return true;
 
         // We have to toggle at least one assignment

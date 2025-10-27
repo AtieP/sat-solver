@@ -1,0 +1,15 @@
+Using default DPLL solver
+starting traversal
+Current literal is 1
+really bad
+unit propagation 1 out
+---- Start rolling back
+Eliminating 3
+Eliminating 4
+---- End rolling back
+Current literal is -1
+really bad
+unit propagation 1 out
+---- Start rolling back
+Eliminating 5
+Eliminating -6
