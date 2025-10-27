@@ -25,7 +25,7 @@ static Literal
 SimplifyFormula(Formula& formula, TruthAssignment& assignment)
 {
     Literal literalCandidate(0);
-    Clauses &clauses = formula.clauses;
+    Clauses& clauses = formula.clauses;
 
     // Delete clauses which contain a literal that evaluates to true
     clauses.erase(
@@ -67,7 +67,7 @@ SimplifyFormula(Formula& formula, TruthAssignment& assignment)
     auto it = std::find_if(clauses.begin(), clauses.end(), [&] (const Clause &clause) {
         if (clause.literals.size() == 1) {
             const Literal& literal = clause.literals[0];
-            if (isLiteralUndefined(assignment, literal)) {
+            if (IsLiteralUndefined(assignment, literal)) {
                 return true;
             }
         }
@@ -81,7 +81,7 @@ SimplifyFormula(Formula& formula, TruthAssignment& assignment)
         // Pick any undefined literal
         for (const auto& clause : clauses) {
             auto it = std::find_if(clause.literals.begin(), clause.literals.end(), [&] (const Literal &literal) {
-                return isLiteralUndefined(assignment, literal);
+                return IsLiteralUndefined(assignment, literal);
             });
             
             if (it != clause.literals.end()) {
@@ -103,7 +103,6 @@ SAT2Solver::solve()
     truthAssignment.resize(formula.nLiterals + 1);
 
     for (int i = -(formula.nLiterals); i <= formula.nLiterals; i++) {
-
         if (i == 0) {
             continue;
         }
@@ -113,8 +112,7 @@ SAT2Solver::solve()
 
         // Construct new simplified formula with this new assumption
         Formula newFormula(formula.clauses, formula.nLiterals, formula.nMaxLiteralsInClauses);
-        std::fill(truthAssignment.begin(), truthAssignment.end(), UNDEFINED);
-        
+        std::fill(truthAssignment.begin(), truthAssignment.end(), UNDEFINED); 
         
         Literal literal = i;
         SetLiteralTrue(truthAssignment, literal);
@@ -124,7 +122,7 @@ SAT2Solver::solve()
             SetLiteralTrue(truthAssignment, literal);
         }
 
-        if (TestTruthAssignment(formula, truthAssignment)) {
+        if (TestTruthAssignment(formula, truthAssignment) == TestResult::TRUE) {
             return true;
         }
     }
